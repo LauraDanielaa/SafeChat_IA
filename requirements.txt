@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+xgboost
+optuna
+sentence-transformers
+anthropic
+google-genai
+python-dotenv
+joblib
+pytest
+matplotlib
+openpyxl

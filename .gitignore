@@ -1,0 +1,8 @@
+.env
+.venv/
+data/raw/*
+!data/raw/.gitkeep
+artifacts/*.joblib
+__pycache__/
+*.py[cod]
+.pytest_cache/
