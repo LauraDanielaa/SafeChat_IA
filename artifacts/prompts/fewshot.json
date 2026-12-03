@@ -1,0 +1,152 @@
+[
+  {
+    "texto_anon": "Hola, oye será q me puedes prestar 20 <NOMBRE> pa el pasaje de mañana? Se me quedo la cartera en la ofi y no tengo ni efectivo ni datos pa la app.",
+    "riesgo": "legitimo",
+    "tecnicas": [],
+    "tipo_fraude": null,
+    "evidencias": [
+      "me puedes prestar 20",
+      "no tengo ni efectivo ni datos pa la app"
+    ],
+    "grupo": "fewshot_legitimo"
+  },
+  {
+    "texto_anon": "Marica nos vemos a las 7 en el sitio de siempre o q? Avise si le queda dificil pa avisarle al parche q vamos mas tarde.",
+    "riesgo": "legitimo",
+    "tecnicas": [],
+    "tipo_fraude": null,
+    "evidencias": [
+      "nos vemos a las 7 en el sitio de siempre"
+    ],
+    "grupo": "fewshot_legitimo"
+  },
+  {
+    "texto_anon": "Hola mami, ya llegue aca donde la abuela, todo bien por el camino aunque habia caleta de trafico en la autonorte.",
+    "riesgo": "legitimo",
+    "tecnicas": [],
+    "tipo_fraude": null,
+    "evidencias": [
+      "ya llegue aca donde la abuela"
+    ],
+    "grupo": "fewshot_legitimo"
+  },
+  {
+    "texto_anon": "Estimado cliente, su transaccion por cajero automatico fue exitosa. Si usted no realizo esta operacion, comuniquese a la linea de atencion al reverso de su tarjeta.",
+    "riesgo": "legitimo",
+    "tecnicas": [],
+    "tipo_fraude": null,
+    "evidencias": [
+      "su transaccion por cajero automatico fue exitosa"
+    ],
+    "grupo": "fewshot_legitimo"
+  },
+  {
+    "texto_anon": "Estimado cliente, su cuenta principal registra restricciones temporales debido a transacciones inusuales detectadas en las últimas horas.",
+    "riesgo": "sospechoso",
+    "tecnicas": [
+      "urgencia"
+    ],
+    "tipo_fraude": "banco_bloqueo",
+    "evidencias": [
+      "restricciones temporales",
+      "transacciones inusuales detectadas en las últimas horas"
+    ],
+    "grupo": "fewshot_sospechoso"
+  },
+  {
+    "texto_anon": "Le informamos que su producto financiero presenta un bloqueo preventivo por motivos de seguridad operativa institucional.",
+    "riesgo": "sospechoso",
+    "tecnicas": [
+      "urgencia"
+    ],
+    "tipo_fraude": "banco_bloqueo",
+    "evidencias": [
+      "bloqueo preventivo por motivos de seguridad operativa institucional"
+    ],
+    "grupo": "fewshot_sospechoso"
+  },
+  {
+    "texto_anon": "Estimado cliente, su paquete se encuentra disponible para retiro en la sucursal virtual. Puede verificar la guía asignada ingresando a https://tracking.example",
+    "riesgo": "sospechoso",
+    "tecnicas": [
+      "enlace"
+    ],
+    "tipo_fraude": "enlace_sospechoso",
+    "evidencias": [
+      "https://tracking.example",
+      "Puede verificar la guía asignada ingresando a"
+    ],
+    "grupo": "fewshot_sospechoso_enlace"
+  },
+  {
+    "texto_anon": "Hola mijo, pa avisarle q me robaron el celular ayer. Anote este nuevo numero xq por el viejo ya no respondo, sigamos hablando por aki.",
+    "riesgo": "sospechoso",
+    "tecnicas": [
+      "cambio_canal"
+    ],
+    "tipo_fraude": "cambio_numero_sospechoso",
+    "evidencias": [
+      "me robaron el celular ayer",
+      "este nuevo numero xq por el viejo ya no respondo"
+    ],
+    "grupo": "fewshot_sospechoso_cambio_canal"
+  },
+  {
+    "texto_anon": "Hola, te escribo porque soy de soporte técnico de WhatsApp. Detectamos un inicio de sesión extraño y necesitamos verificar tu identidad ahora mismo. Por favor, dime el código de seis dígitos que te acaba de llegar por SMS para cancelar ese acceso.",
+    "riesgo": "fraudulento",
+    "tecnicas": [
+      "suplantacion",
+      "urgencia",
+      "info_sensible"
+    ],
+    "tipo_fraude": "codigo_whatsapp",
+    "evidencias": [
+      "soy de soporte técnico de WhatsApp",
+      "el código de seis dígitos"
+    ],
+    "grupo": "fewshot_fraudulento"
+  },
+  {
+    "texto_anon": "Hola, qué pena molestarte a esta hora, pero necesito recuperar mi cuenta auxiliar y la plataforma me pide un intermediario. Mándame por favor el código de seis números que te mandó el sistema para poder entrar.",
+    "riesgo": "fraudulento",
+    "tecnicas": [
+      "suplantacion",
+      "urgencia",
+      "info_sensible"
+    ],
+    "tipo_fraude": "codigo_whatsapp",
+    "evidencias": [
+      "la plataforma me pide un intermediario",
+      "el código de seis números"
+    ],
+    "grupo": "fewshot_fraudulento"
+  },
+  {
+    "texto_anon": "Ay mi amor, estoy desesperada 😭. Me acaban de aprobar el préstamo que tanto necesitaba para la cirugía de mi mamá, pero me exigen pagar una póliza de seguro inmediata para liberarlo hoy mismo. Si no consigno ya, perdemos la cita médica y no sé qué hacer 💸",
+    "riesgo": "fraudulento",
+    "tecnicas": [
+      "emocional",
+      "dinero"
+    ],
+    "tipo_fraude": "prestamo_falso",
+    "evidencias": [
+      "préstamo que tanto necesitaba para la cirugía de mi mamá",
+      "una póliza de seguro inmediata para liberarlo hoy mismo"
+    ],
+    "grupo": "fewshot_fraudulento_emocional_dinero"
+  },
+  {
+    "texto_anon": "Qué susto tan grande tengo 😣. Me aprobaron el préstamo para comprar los medicamentos de los niños, pero la entidad financiera exige una caución inmediata antes de soltar el saldo. Si no consignamos esa suma en una hora, nos cancelan el desembolso y quedamos en el aire 🛑",
+    "riesgo": "fraudulento",
+    "tecnicas": [
+      "emocional",
+      "dinero"
+    ],
+    "tipo_fraude": "prestamo_falso",
+    "evidencias": [
+      "el préstamo para comprar los medicamentos de los niños",
+      "Si no consignamos esa suma en una hora"
+    ],
+    "grupo": "fewshot_fraudulento_emocional_dinero"
+  }
+]

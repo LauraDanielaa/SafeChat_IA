@@ -263,6 +263,43 @@ def crear_lotes() -> list[Lote]:
                 "abreviado",
                 "Suplantación con presión y solicitud de un código de verificación.",
             ),
+            Lote(
+                "fewshot_sospechoso_enlace",
+                "sospechoso",
+                ("enlace",),
+                "enlace_sospechoso",
+                "formal",
+                (
+                    "Una sola señal ambigua: mencionar un enlace acortado o de "
+                    "dominio inusual, sin pedir dinero, códigos, claves, "
+                    "credenciales ni datos personales. No incluyas URLs visitables; "
+                    "usa el dominio reservado .example."
+                ),
+            ),
+            Lote(
+                "fewshot_sospechoso_cambio_canal",
+                "sospechoso",
+                ("cambio_canal",),
+                "cambio_numero_sospechoso",
+                "informal_con_errores",
+                (
+                    "Una sola señal ambigua: avisar de un nuevo número e invitar "
+                    "a continuar la conversación por ese canal, sin pedir dinero, "
+                    "códigos, claves, credenciales ni datos personales."
+                ),
+            ),
+            Lote(
+                "fewshot_fraudulento_emocional_dinero",
+                "fraudulento",
+                ("emocional", "dinero"),
+                "prestamo_falso",
+                "con_emojis",
+                (
+                    "Combinar una apelación emocional con una solicitud inesperada "
+                    "de dinero bajo presión. No incluir enlaces, cambio de canal, "
+                    "códigos, claves, credenciales ni datos personales."
+                ),
+            ),
         ]
     )
     return lotes
@@ -453,6 +490,11 @@ def main() -> None:
         type=int,
         help="limita la ejecución a los primeros N lotes del plan.",
     )
+    opciones.add_argument(
+        "--solo-fewshot",
+        action="store_true",
+        help="genera únicamente los lotes reservados few-shot.",
+    )
     parser.add_argument(
         "--clase",
         choices=RIESGOS,
@@ -471,6 +513,8 @@ def main() -> None:
         seleccion = [
             next(lote for lote in lotes if lote.etiqueta_riesgo == clase_prueba)
         ]
+    elif argumentos.solo_fewshot:
+        seleccion = [lote for lote in lotes if lote.grupo.startswith("fewshot_")]
     else:
         seleccion = lotes
     if argumentos.max_lotes is not None:
